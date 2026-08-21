@@ -29,17 +29,12 @@ makes of it.
 <img id=bild>
 
 <script>
-var dropbox = document.querySelector('body');
+const dropbox = document.querySelector('body');
 
-dropbox.addEventListener('dragenter', noopHandler, false);
-dropbox.addEventListener('dragexit', noopHandler, false);
-dropbox.addEventListener('dragover', noopHandler, false);
-dropbox.addEventListener('drop', drop, false);
-
-function noopHandler(evnt) {
-    evnt.stopPropagation();
-    evnt.preventDefault();
-}
+const preventDefault = e => { e.stopPropagation(); e.preventDefault(); };
+['dragenter', 'dragexit', 'dragover', 'drop'].forEach(e =>
+  dropbox.addEventListener(e, preventDefault, false)
+);
 
 function info(msg) {
     const el = document.querySelector('textarea');
